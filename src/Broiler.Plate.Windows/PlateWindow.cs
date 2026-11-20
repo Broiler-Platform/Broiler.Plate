@@ -26,7 +26,6 @@ using Broiler.Graphics.Windowing;
 using Broiler.Graphics.Windows;
 using Broiler.Hosting.Windows;
 using Broiler.Input.Keyboard;
-using Broiler.Input.Scanner.Windows;
 using Broiler.UI;
 using Broiler.UI.Standard;
 
@@ -77,7 +76,7 @@ internal sealed class PlateWindow : Direct2DWindow
             ReadClipboardText,
             WriteClipboardText,
             getRenderer: () => Renderer);
-        _app = new PlateApp(_host, CloseNativeWindow, formats, new WindowsPrintHost(), PlatePdfPrintPermission.For, setTicking: SetTicking, scanHost: new PlateScanHost(new WindowsScannerProvider()));
+        _app = new PlateApp(_host, CloseNativeWindow, formats, new WindowsPrintHost(), PlatePdfPrintPermission.For, setTicking: SetTicking, scanHost: new WindowsScanHost());
     }
 
     // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=0; Fingerprint=3B311F

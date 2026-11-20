@@ -18,7 +18,6 @@ using Broiler.Graphics.Rendering;
 using Broiler.Graphics.RenderList;
 using Broiler.Hosting.Linux;
 using Broiler.Input.Linux;
-using Broiler.Input.Scanner.Linux;
 
 namespace Broiler.Plate;
 
@@ -82,7 +81,7 @@ internal static class LinuxPlateRunner
             formats: fileFormats,
             printHost: LinuxCupsPrintHost.IsAvailable ? new LinuxCupsPrintHost(new PdfRasterPageWriter()) : null,
             printPermission: PlatePdfPrintPermission.For,
-            scanHost: LinuxScannerProvider.CheckDependencies().IsAvailable ? new PlateScanHost(new LinuxScannerProvider()) : null);
+            scanHost: LinuxScanHost.IsAvailable ? new LinuxScanHost() : null);
 
         if (!string.IsNullOrWhiteSpace(options.InitialPath))
         {

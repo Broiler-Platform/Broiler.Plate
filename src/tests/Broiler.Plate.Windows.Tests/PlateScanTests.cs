@@ -8,7 +8,6 @@ using Broiler.Graphics.Paging;
 using Broiler.Graphics.Rendering;
 using Broiler.Input;
 using Broiler.Input.Keyboard;
-using Broiler.Input.Scanner;
 using Broiler.UI;
 using Broiler.UI.PrintDialog.Standard;
 using Broiler.UI.ScanDialog.Standard;
@@ -18,7 +17,7 @@ namespace Broiler.Plate.Windows.Tests;
 /// <summary>
 /// File, Scan in the viewer: acquiring a page through <see cref="StandardScanDialog"/>,
 /// displaying it in the image view, printing it without a backing file on disk, and
-/// adapting <see cref="IScannerInputProvider"/> via <see cref="PlateScanHost"/>.
+/// extracting first-page pixels via <see cref="PlateScanPages"/>.
 /// </summary>
 public sealed class PlateScanTests
 {
@@ -60,38 +59,16 @@ public sealed class PlateScanTests
     }
 
     [Fact]
-    public async Task PlateScanHost_Enumerates_Devices_And_Converts_Scanned_Pages()
+    public void PlateScanPages_Extracts_Embedded_First_Page_Pixels_And_Rejects_Empty_Sources()
     {
-        var provider = new FakeScannerProvider();
-        var scanHost = new PlateScanHost(provider);
+        Assert.False(PlateScanPages.TryExtractFirstPagePixels(null, out _));
+        Assert.False(PlateScanPages.TryExtractFirstPagePixels(new BPageCollection([]), out _));
 
-        IReadOnlyList<UiScannerInfo> scanners = scanHost.GetScanners();
-        UiScannerInfo info = Assert.Single(scanners);
-        Assert.Equal("Broiler Test Flatbed", info.Name);
-        Assert.True(info.IsDefault);
+        using var bitmap = new BBitmap(4, 3);
+        bitmap.Clear(BColor.FromArgb(255, 20, 40, 200));
+        UiScanResult scanned = UiScanResult.Scanned([bitmap.ToPixelBuffer()], 300, BPaperSize.A4.Size);
 
-        UiScannerCapabilities capabilities = scanHost.GetCapabilities(info.Name);
-        Assert.Contains(UiScanSource.Flatbed, capabilities.Sources);
-        Assert.Contains(UiScanColorMode.Color, capabilities.ColorModes);
-        Assert.Contains(300, capabilities.Resolutions);
-
-        var settings = new UiScanSettings
-        {
-            ScannerName = info.Name,
-            Source = UiScanSource.Flatbed,
-            ColorMode = UiScanColorMode.Color,
-            Dpi = 300,
-            PageSetup = new BPageSetup(BPaperSize.A4, BPageOrientation.Portrait, BPageMargins.Uniform(0)),
-        };
-        var reportedProgress = new List<UiScanProgress>();
-        UiScanResult result = await scanHost.ScanAsync(new UiScanJob(settings, isPreview: false, reportedProgress.Add));
-
-        Assert.Equal(UiScanOutcome.Scanned, result.Outcome);
-        Assert.Equal(1, result.PagesScanned);
-        Assert.NotEmpty(reportedProgress);
-        Assert.Contains(reportedProgress, static p => p.Fraction >= 0.5);
-        Assert.Equal(1.0, reportedProgress[^1].Fraction, precision: 3);
-        Assert.True(PlateScanHost.TryExtractFirstPagePixels(result.Pages, out BPixelBuffer pixels));
+        Assert.True(PlateScanPages.TryExtractFirstPagePixels(scanned.Pages, out BPixelBuffer pixels));
         Assert.Equal(4, pixels.Width);
         Assert.Equal(3, pixels.Height);
         ReadOnlySpan<byte> bytes = pixels.Rgba;
@@ -243,65 +220,6 @@ public sealed class PlateScanTests
         {
             Jobs.Add(job);
             return Task.FromResult(UiPrintResult.Printed(job.ResolvePages(cancellationToken).PageCount));
-        }
-    }
-
-    private sealed class FakeScannerProvider : IScannerInputProvider
-    {
-        private static readonly InputDeviceDescriptor Descriptor = new(
-            InputDeviceId.FromOpaqueValue("fake:scanner:0"),
-            InputKind.Scanner,
-            "Broiler Test Flatbed",
-            InputDeviceAvailability.Available,
-            [new InputCapability("scanner.capture.source", "fake")]);
-
-        public ValueTask<IReadOnlyList<InputDeviceDescriptor>> GetDevicesAsync(CancellationToken cancellationToken = default) =>
-            ValueTask.FromResult<IReadOnlyList<InputDeviceDescriptor>>([Descriptor]);
-
-        public ValueTask<ScannerInputDevice> OpenAsync(
-            InputDeviceDescriptor descriptor,
-            ScannerOpenOptions options,
-            CancellationToken cancellationToken = default) =>
-            ValueTask.FromResult<ScannerInputDevice>(new FakeScannerDevice(descriptor, options));
-    }
-
-    private sealed class FakeScannerDevice(InputDeviceDescriptor descriptor, ScannerOpenOptions options)
-        : ScannerInputDevice(descriptor)
-    {
-        public override async ValueTask StartAsync(CancellationToken cancellationToken = default)
-        {
-            TransitionCaptureTo(ScannerCaptureState.Starting);
-            await base.StartAsync(cancellationToken).ConfigureAwait(false);
-            TransitionCaptureTo(ScannerCaptureState.Scanning);
-
-            int width = 4;
-            int height = 3;
-            byte[] rgba = new byte[width * height * 4];
-            for (int i = 0; i < rgba.Length; i += 4)
-            {
-                rgba[i] = 20;
-                rgba[i + 1] = 40;
-                rgba[i + 2] = 200;
-                rgba[i + 3] = 255;
-            }
-
-            ScannerFormat format = options.PreferredFormat
-                ?? new ScannerFormat(ScannerSourceKind.Flatbed, 300, 300, ScannerPixelFormat.Rgba32);
-            SetNegotiatedFormat(format);
-            RaiseProgressChanged(0, 0.5, rgba.Length / 2);
-            var lease = new ScannerPageLease(
-                rgba,
-                width,
-                height,
-                format,
-                [new ScannerImagePlane(0, rgba.Length, width * 4, width, height)],
-                Clock.GetTimestamp(),
-                pageNumber: 0,
-                flags: ScannerPageFlags.EndOfBatch,
-                rotation: ScannerRotation.None,
-                colorSpace: ScannerColorSpace.SRgb);
-            RaisePageReady(lease);
-            MarkCaptureCompleted();
         }
     }
 }

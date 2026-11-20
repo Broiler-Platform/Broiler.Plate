@@ -27,7 +27,6 @@
     <PackageReference Include="Broiler.Input.Keyboard.Linux" />
     <PackageReference Include="Broiler.Input.Linux" />
     <PackageReference Include="Broiler.Input.Mouse.Linux" />
-    <PackageReference Include="Broiler.Input.Scanner.Linux" />
     <PackageReference Include="Broiler.Media.Image.Managed" />
   </ItemGroup>
 

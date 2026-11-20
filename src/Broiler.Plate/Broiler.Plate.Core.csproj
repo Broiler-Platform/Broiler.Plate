@@ -20,6 +20,9 @@
     <InternalsVisibleTo Include="Broiler.Plate.Linux" />
     <InternalsVisibleTo Include="Broiler.Plate.WebAssembly" />
     <InternalsVisibleTo Include="Broiler.Plate.Windows.Tests" />
+    <InternalsVisibleTo Include="Broiler.Office" />
+    <InternalsVisibleTo Include="Broiler.Launcher.Windows" />
+    <InternalsVisibleTo Include="Broiler.Launcher.Linux" />
   </ItemGroup>
 
   <ItemGroup>
@@ -31,7 +34,6 @@
     <PackageReference Include="Broiler.Documents.Rtf" />
     <PackageReference Include="Broiler.Graphics" />
     <PackageReference Include="Broiler.Input.Keyboard" />
-    <PackageReference Include="Broiler.Input.Scanner" />
     <PackageReference Include="Broiler.UI.AboutDialog" />
     <PackageReference Include="Broiler.UI.AboutDialog.Standard" />
     <PackageReference Include="Broiler.UI.Dialog.Standard" />

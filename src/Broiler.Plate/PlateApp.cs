@@ -1588,7 +1588,7 @@ internal sealed class PlateApp : IDisposable
             : finished.IsCanceled ? UiScanResult.Cancelled : finished.Result;
 
         if (result.Outcome == UiScanOutcome.Scanned &&
-            PlateScanHost.TryExtractFirstPagePixels(result.Pages, out BPixelBuffer pixels))
+            PlateScanPages.TryExtractFirstPagePixels(result.Pages, out BPixelBuffer pixels))
         {
             OpenScannedPage(pixels, result.PagesScanned);
             return;
