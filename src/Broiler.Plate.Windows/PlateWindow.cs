@@ -26,6 +26,7 @@ using Broiler.Graphics.Windowing;
 using Broiler.Graphics.Windows;
 using Broiler.Hosting.Windows;
 using Broiler.Input.Keyboard;
+using Broiler.Native.Windows;
 using Broiler.UI;
 using Broiler.UI.Standard;
 
@@ -209,7 +210,7 @@ internal sealed class PlateWindow : Direct2DWindow
     private void CloseNativeWindowNow()
     {
         if (NativeHandle != IntPtr.Zero)
-            _ = DestroyWindow(NativeHandle);
+            _ = WindowNative.DestroyWindow(NativeHandle);
     }
 
     // Broiler-AI:           Origin=AI; IP=None; Security=Medium; Resources=7; Fingerprint=6A9571
@@ -229,21 +230,8 @@ internal sealed class PlateWindow : Direct2DWindow
             if ((message == 0x0006 && wParam.ToInt64() != 0) || message == 0x0007)
             {
                 if (RenderNativeHandle != IntPtr.Zero)
-                    _ = SetFocus(RenderNativeHandle);
+                    _ = WindowNative.SetFocus(RenderNativeHandle);
             }
         }
     }
-
-    // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=0; Fingerprint=B255F0
-    // Broiler-Falsified-If: the HWND is marshalled narrower than pointer size, so a 64-bit process destroys a truncated window handle
-    // Broiler-Human:        PENDING
-    [DllImport("user32.dll", SetLastError = true)]
-    [return: MarshalAs(UnmanagedType.Bool)]
-    private static extern bool DestroyWindow(IntPtr hwnd);
-
-    // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=0; Fingerprint=66F237
-    // Broiler-Falsified-If: the HWND is marshalled narrower than pointer size, so a 64-bit process focuses a truncated window handle
-    // Broiler-Human:        PENDING
-    [DllImport("user32.dll", SetLastError = true)]
-    private static extern IntPtr SetFocus(IntPtr hWnd);
 }

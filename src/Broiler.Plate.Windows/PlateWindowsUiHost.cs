@@ -24,6 +24,7 @@ using Broiler.Graphics.Geometry;
 using Broiler.Graphics.Rendering;
 using Broiler.Graphics.RenderList;
 using Broiler.Graphics.Windowing;
+using Broiler.Native.Windows;
 using Broiler.UI;
 
 namespace Broiler.Plate;
@@ -105,8 +106,8 @@ internal sealed class PlateWindowsUiHost : PlateUiHost, IUiWindowHost
         if (ownerHandle == IntPtr.Zero)
             return request;
 
-        var origin = default(NativePoint);
-        if (!ClientToScreen(ownerHandle, ref origin))
+        var origin = default(WindowNative.POINT);
+        if (!WindowNative.ClientToScreen(ownerHandle, ref origin))
             return request;
 
         double scale = Scale > 0 ? Scale : 1;
@@ -138,21 +139,4 @@ internal sealed class PlateWindowsUiHost : PlateUiHost, IUiWindowHost
 
         base.Dispose(disposing);
     }
-
-    // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=0; Fingerprint=57F17C
-    // Broiler-Falsified-If: the struct is not two sequential 32-bit signed fields, so ClientToScreen writes a POINT that does not fit it
-    // Broiler-Human:        PENDING
-    [StructLayout(LayoutKind.Sequential)]
-    private struct NativePoint
-    {
-        public int X;
-        public int Y;
-    }
-
-    // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=0; Fingerprint=0F77BE
-    // Broiler-Falsified-If: a failed ClientToScreen is marshalled as true because the result is not a 4-byte Win32 BOOL, so an unconverted origin offsets the dialog
-    // Broiler-Human:        PENDING
-    [DllImport("user32.dll", SetLastError = true)]
-    [return: MarshalAs(UnmanagedType.Bool)]
-    private static extern bool ClientToScreen(IntPtr hwnd, ref NativePoint point);
 }

@@ -139,7 +139,7 @@ internal sealed class PlateHostWindow : Direct2DWindow, IUiHostWindow, IUiWindow
         if (IsDisposed || NativeHandle == IntPtr.Zero)
             return;
 
-        SetForegroundWindow(NativeHandle);
+        Broiler.Native.Windows.WindowNative.SetForegroundWindow(NativeHandle);
         InvalidateIfAlive();
     }
 
@@ -331,7 +331,4 @@ internal sealed class PlateHostWindow : Direct2DWindow, IUiHostWindow, IUiWindow
     // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=0; Fingerprint=5B5789
     // Broiler-Falsified-If: the HWND is marshalled narrower than pointer size, so a 64-bit process brings a truncated window handle to the foreground
     // Broiler-Human:        PENDING
-    [DllImport("user32.dll")]
-    [return: MarshalAs(UnmanagedType.Bool)]
-    private static extern bool SetForegroundWindow(IntPtr hwnd);
 }

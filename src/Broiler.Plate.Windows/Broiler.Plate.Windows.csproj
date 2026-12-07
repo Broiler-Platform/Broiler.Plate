@@ -11,6 +11,7 @@
     <IsPackable>false</IsPackable>
     <EnableWindowsTargeting>true</EnableWindowsTargeting>
     <ApplicationIcon>..\..\icon-96.ico</ApplicationIcon>
+    <PublishAot>true</PublishAot>
   </PropertyGroup>
 
   <PropertyGroup>
@@ -38,6 +39,7 @@
     <PackageReference Include="Broiler.Graphics" />
     <PackageReference Include="Broiler.Graphics.Windows" />
     <PackageReference Include="Broiler.Hosting.Windows" />
+    <PackageReference Include="Broiler.Native.Windows" />
     <!-- The Win32 clipboard and window sizing, shared with the other desktop applications. -->
     <PackageReference Include="Broiler.Media.Image.Managed" />
   </ItemGroup>

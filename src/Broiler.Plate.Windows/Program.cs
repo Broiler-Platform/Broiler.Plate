@@ -16,6 +16,7 @@
 // GENERATED - DO NOT EDIT MANUALLY
 
 using Broiler.Graphics.Imaging;
+using Broiler.Native.Windows;
 using System;
 using System.Runtime.InteropServices;
 using System.Runtime.Versioning;
@@ -35,7 +36,7 @@ internal static class Program
     [STAThread]
     private static int Main()
     {
-        _ = SetProcessDpiAwarenessContext(new IntPtr(-4)); // PER_MONITOR_AWARE_V2, best effort.
+        _ = WindowNative.SetProcessDpiAwarenessContext(new IntPtr(-4)); // PER_MONITOR_AWARE_V2, best effort.
 
         // Composition root. A viewer without a codec catalog cannot decode the
         // pictures a document embeds, and could not open a graphics file at all -
@@ -50,7 +51,7 @@ internal static class Program
         }
         catch (Exception ex)
         {
-            MessageBox(IntPtr.Zero, ex.ToString(), "Broiler Plate", MbIconError | MbOk);
+            WindowNative.MessageBox(IntPtr.Zero, ex.ToString(), "Broiler Plate", MbIconError | MbOk);
             return 1;
         }
     }
@@ -118,17 +119,4 @@ internal static class Program
     // Broiler-AI:           Origin=AI; IP=None; Security=None; Resources=0; Fingerprint=4AE07E
     // Broiler-Human:        PENDING
     private const uint MbIconError = 0x00000010;
-
-    // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=0; Fingerprint=857A4A
-    // Broiler-Falsified-If: the context argument is marshalled narrower than a pointer, so the -4 PER_MONITOR_AWARE_V2 handle reaches user32 truncated in a 64-bit process
-    // Broiler-Human:        PENDING
-    [DllImport("user32.dll", SetLastError = true)]
-    [return: MarshalAs(UnmanagedType.Bool)]
-    private static extern bool SetProcessDpiAwarenessContext(IntPtr dpiContext);
-
-    // Broiler-AI:           Origin=AI; IP=None; Security=High; Resources=1; Fingerprint=AE852B
-    // Broiler-Falsified-If: the text or caption reaches user32 as ANSI bytes, because CharSet.Unicode does not bind the MessageBoxW entry point
-    // Broiler-Human:        PENDING
-    [DllImport("user32.dll", CharSet = CharSet.Unicode)]
-    private static extern int MessageBox(IntPtr hwnd, string text, string caption, uint type);
 }
