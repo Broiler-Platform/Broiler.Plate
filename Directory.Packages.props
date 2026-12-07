@@ -22,14 +22,14 @@
     <PackageVersion Include="Broiler.Graphics" Version="0.1.0-preview.20" />
     <PackageVersion Include="Broiler.Graphics.Windows" Version="0.1.0-preview.20" />
     <PackageVersion Include="Broiler.Native.Windows" Version="0.1.0-preview.12" />
-    <PackageVersion Include="Broiler.Graphics.WebAssembly" Version="0.1.0-preview.19" />
-    <PackageVersion Include="Broiler.Hosting.WebAssembly" Version="0.1.0-preview.16" />
-    <PackageVersion Include="Broiler.Graphics.Linux" Version="0.1.0-preview.19" />
-    <PackageVersion Include="Broiler.Graphics.Linux.OpenGL" Version="0.1.0-preview.19" />
-    <PackageVersion Include="Broiler.Hosting.Linux" Version="0.1.0-preview.16" />
-    <PackageVersion Include="Broiler.Input.Keyboard.Linux" Version="0.1.0-preview.9" />
-    <PackageVersion Include="Broiler.Input.Linux" Version="0.1.0-preview.9" />
-    <PackageVersion Include="Broiler.Input.Mouse.Linux" Version="0.1.0-preview.9" />
+    <PackageVersion Include="Broiler.Graphics.WebAssembly" Version="0.1.0-preview.20" />
+    <PackageVersion Include="Broiler.Hosting.WebAssembly" Version="0.1.0-preview.18" />
+    <PackageVersion Include="Broiler.Graphics.Linux" Version="0.1.0-preview.20" />
+    <PackageVersion Include="Broiler.Graphics.Linux.OpenGL" Version="0.1.0-preview.20" />
+    <PackageVersion Include="Broiler.Hosting.Linux" Version="0.1.0-preview.18" />
+    <PackageVersion Include="Broiler.Input.Keyboard.Linux" Version="0.1.0-preview.11" />
+    <PackageVersion Include="Broiler.Input.Linux" Version="0.1.0-preview.11" />
+    <PackageVersion Include="Broiler.Input.Mouse.Linux" Version="0.1.0-preview.11" />
     <PackageVersion Include="Broiler.Hosting.Windows" Version="0.1.0-preview.18" />
     <PackageVersion Include="Broiler.Input.Keyboard" Version="0.1.0-preview.11" />
     <PackageVersion Include="Broiler.Media.Image.Managed" Version="0.1.0-preview.20" />
