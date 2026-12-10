@@ -6,6 +6,8 @@
 Broiler Plate is the viewer of the [Broiler](https://github.com/Broiler-Platform/Broiler)
 managed-code application stack for .NET. It opens files and browses folders as a thumbnail gallery.
 
+[Feature card](FEATURE_CARD.md) · [Roadmap](docs/roadmap.md)
+
 Where [Broiler.Writer](https://github.com/Broiler-Platform/Broiler.Writer) is the word
 processor, this is the read-only half of the same machinery: the same document codecs, the
 same `StandardRichEdit` surface, the same Broiler-drawn shell — with editing, saving and
@@ -15,18 +17,8 @@ can already read, and the place to add each new thing the platform learns to rea
 Everything below the application — document codecs, DOM, graphics, media, input and the UI
 toolkit — lives in its own repository and is consumed here through versioned NuGet packages.
 
-> **First version.** This is `Broiler.Plate` at its very beginning: one Windows head, one
-> file open at a time, opened from the toolbar, the File menu or `Ctrl+O`. Public APIs,
-> repository layout and behaviour are not frozen.
->
-> The document codecs parse untrusted input — RTF control words, Open XML packages, HTML and
-> PDF object graphs — and must be treated as security-sensitive; no fuzzing campaign,
-> dependency scan or independent security audit is recorded for this revision. Substantial
-> implementation work was AI-assisted, and this repository carries no `HUMAN_REVIEW.md`, so
-> no checkout of it should be described as human-approved.
->
-> Intended for evaluation, testing and contribution — not production, security-critical or
-> safety-critical use.
+> **Preview.** Plate has Windows, Linux, and WebAssembly heads. Public APIs, repository
+> layout, and behavior may change. The [human review register](HUMAN_REVIEW.md) is pending.
 
 ## Getting started
 
@@ -50,7 +42,7 @@ dotnet run --project src/Broiler.Plate.Windows/Broiler.Plate.Windows.csproj
 ### Prerequisites
 
 - .NET 10 SDK
-- Windows, for the only head this repository currently has
+- Windows for the run command above
 
 ## What it opens
 
@@ -68,9 +60,7 @@ Which of the two a file is is decided by its leading bytes, not its name: a magi
 checked first, the document codecs are asked second, and the extension is consulted only as a
 last resort, for a format the renderer may decode but this build has no signature for.
 
-PDF is registered by the Windows head rather than by the shared core. A codec must not reach
-a head by being someone else's transitive reference — see `CreateFileFormats` in
-[`Program.cs`](src/Broiler.Plate.Windows/Program.cs).
+The Windows, Linux, and WebAssembly heads each register PDF alongside the shared format catalog.
 
 ## How big it is drawn
 
