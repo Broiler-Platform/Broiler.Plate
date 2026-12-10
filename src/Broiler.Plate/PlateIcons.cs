@@ -23,23 +23,35 @@ public static class PlateIcons
     /// <summary>The weight of a drawn line, in design units.</summary>
     private const double Stroke = 1.4;
 
-    /// <summary>Draws a document sheet icon for opening files.</summary>
+    /// <summary>Draws a folder icon for opening files.</summary>
     public static void OpenFile(BRenderList list, BRect box, BColor color)
-    {
-        var pen = new Pen(list, box, color);
-        pen.Bar(3, 1.5, 6, Stroke);
-        pen.Bar(3, 13.5, 9, Stroke);
-        pen.Column(3, 1.5, 12, Stroke);
-        pen.Column(11.3, 4.5, 9, Stroke);
-        pen.Triangle(9, 1.5, 12, 4.5, 9, 4.5);
-    }
-
-    /// <summary>Draws a folder icon for opening directories.</summary>
-    public static void OpenFolder(BRenderList list, BRect box, BColor color)
     {
         var pen = new Pen(list, box, color);
         pen.Rect(1.5, 2.6, 6.2, 2.2);
         pen.Rect(1.5, 5.2, 13, 8.2);
+    }
+
+    /// <summary>Draws a folder tree icon for opening directories.</summary>
+    public static void OpenFolder(BRenderList list, BRect box, BColor color)
+    {
+        var pen = new Pen(list, box, color);
+
+        // Root folder at top-left.
+        pen.Rect(1.5, 1.2, 2.8, 0.9);
+        pen.Rect(1.5, 2.5, 5.8, 2.9);
+
+        // Tree trunk and branches connecting to indented child folders.
+        pen.Column(3.0, 5.4, 8.8, 1.2);
+        pen.Bar(3.0, 8.9, 3.8, 1.2);
+        pen.Bar(3.0, 13.6, 3.8, 1.2);
+
+        // First child folder.
+        pen.Rect(6.8, 6.3, 3.0, 0.9);
+        pen.Rect(6.8, 7.6, 7.4, 2.6);
+
+        // Second child folder.
+        pen.Rect(6.8, 11.0, 3.0, 0.9);
+        pen.Rect(6.8, 12.3, 7.4, 2.6);
     }
 
     /// <summary>Draws a close 'X' icon.</summary>

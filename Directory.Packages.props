@@ -11,14 +11,14 @@
     <BroilerUiVersion>0.1.0-preview.24</BroilerUiVersion>
   </PropertyGroup>
   <ItemGroup>
-    <PackageVersion Include="Broiler.Documents.Docx" Version="0.1.0-preview.39" />
-    <PackageVersion Include="Broiler.Documents.Html" Version="0.1.0-preview.39" />
-    <PackageVersion Include="Broiler.Documents.Markdown" Version="0.1.0-preview.39" />
+    <PackageVersion Include="Broiler.Documents.Docx" Version="0.1.0-preview.40" />
+    <PackageVersion Include="Broiler.Documents.Html" Version="0.1.0-preview.40" />
+    <PackageVersion Include="Broiler.Documents.Markdown" Version="0.1.0-preview.40" />
     <PackageVersion Include="Broiler.Documents.Model" Version="0.1.0-preview.39" />
     <PackageVersion Include="Broiler.Documents.Pagination" Version="0.1.0-preview.39" />
     <PackageVersion Include="Broiler.Documents.Pdf" Version="0.1.0-preview.40" />
     <PackageVersion Include="Broiler.Documents.Pdf.Images" Version="0.1.0-preview.40" />
-    <PackageVersion Include="Broiler.Documents.Rtf" Version="0.1.0-preview.39" />
+    <PackageVersion Include="Broiler.Documents.Rtf" Version="0.1.0-preview.40" />
     <PackageVersion Include="Broiler.Graphics" Version="0.1.0-preview.20" />
     <PackageVersion Include="Broiler.Graphics.Windows" Version="0.1.0-preview.20" />
     <PackageVersion Include="Broiler.Native.Windows" Version="0.1.0-preview.12" />
